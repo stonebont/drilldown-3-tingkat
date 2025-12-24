@@ -1,8 +1,8 @@
 <?php
 // --- 1. KONEKSI DATABASE ---
 $host = "localhost";
-$user = "your_username"; // Sesuaikan user db
-$pass = "your_password";     // Sesuaikan password db
+$user = "root"; // Sesuaikan user db
+$pass = "";     // Sesuaikan password db
 $db   = "your_database"; // Sesuaikan nama db
 
 $conn = new mysqli($host, $user, $pass, $db);
