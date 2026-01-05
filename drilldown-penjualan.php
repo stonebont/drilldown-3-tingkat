@@ -11,7 +11,6 @@ if ($conn->connect_error) {
 }
 
 // --- 2. LOGIKA PHP UNTUK MENYUSUN DATA JSON ---
-
 $data_series = [];      // Untuk Level 1 (Utama)
 $data_drilldown = [];   // Untuk Level 2 & 3
 
@@ -35,9 +34,7 @@ while($row_kat = $res_kat->fetch_assoc()) {
                 WHERE kategori = '$nama_kat' 
                 GROUP BY sub_kategori";
     $res_sub = $conn->query($sql_sub);
-    
     $sub_data = []; // Penampung data level 2
-    
     while($row_sub = $res_sub->fetch_assoc()) {
         $nama_sub = $row_sub['sub_kategori'];
         // ID Unik untuk Level 3 (gabungan kat + sub)
@@ -80,7 +77,7 @@ while($row_kat = $res_kat->fetch_assoc()) {
     ];
 }
 
-// Konversi ke JSON
+// Konversi ke file JSON
 $json_series = json_encode($data_series);
 $json_drilldown = json_encode($data_drilldown);
 
@@ -182,7 +179,7 @@ $json_drilldown = json_encode($data_drilldown);
     <h2 style="text-align:center">Grafik Penjualan 3 Level (MySQL)</h2>
     <div id="container"></div>
 
-    <!-- Load Library Highcharts -->
+    <!-- Load Library Highcharts yang wajib ada-->
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://code.highcharts.com/modules/drilldown.js"></script>
     <script src="https://code.highcharts.com/modules/exporting.js"></script>
